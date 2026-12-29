@@ -1471,8 +1471,18 @@ impl Config {
         }
         c
     }
+    /// What a computer without settings starts with: the apps in the middle, what is measured on the left, the pill and
+    /// the clock on the right, and no AI limits. "Reset the layout" still leads to the one of `default`.
+    pub fn first() -> Config {
+        use Island::*;
+        let mut c = Config::default();
+        (c.bar.left, c.bar.order, c.bar.right) = (vec![Disk, Memory, Cpu], vec![Apps], vec![Pill, Status]);
+        // The pill is at the end of the bar, far from the button.
+        c.search.start_at = StartAt::Button;
+        c
+    }
     pub fn load(path: &Path) -> Config {
-        let Some(t) = crate::store::read(path) else { return Config::default() };
+        let Some(t) = crate::store::read(path) else { return Config::first() };
         if t.parse::<toml::Table>().is_err() {
             // A slip made by hand would otherwise be lost for good with the next change.
             let _ = std::fs::copy(path, path.with_extension("broken.toml"));
@@ -1741,6 +1751,23 @@ mod tests {
         let old = Config::parse("[bar]\norder = ['show-desktop', 'status', 'pill', 'apps']").bar;
         assert_eq!((old.order[0], old.right.len()), (ShowDesktop, 0));
         assert_eq!(Config::parse("[bar]\nright = []\norder = ['status', 'pill', 'apps', 'show-desktop']").bar.order[3], ShowDesktop);
+    }
+    #[test]
+    fn a_new_computer_starts_with_our_layout() {
+        use Island::*;
+        let dir = std::env::temp_dir().join(format!("smooth-first-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let at = dir.join("config.toml");
+        let c = Config::load(&at);
+        assert_eq!((&c.bar.left[..], &c.bar.order[..], &c.bar.right[..]), (&[Disk, Memory, Cpu][..], &[Apps][..], &[Pill, Status][..]));
+        assert_eq!((c.bar.zone(Ai), c.search.start_at), (None, StartAt::Button));
+        // Once written it says the same to any version of the program, also to one with other beginnings.
+        c.save(&at).unwrap();
+        assert_eq!(Config::load(&at), c);
+        // Whoever has settings keeps them.
+        std::fs::write(&at, "[bar]\norder = ['status', 'pill', 'apps', 'ai']").unwrap();
+        assert_eq!(Config::load(&at).bar.order, [Status, Pill, Apps, Ai]);
+        std::fs::remove_dir_all(&dir).unwrap();
     }
     #[test]
     fn a_ready_made_layout_moves_what_is_there() {
