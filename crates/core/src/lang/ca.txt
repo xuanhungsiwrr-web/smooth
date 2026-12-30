@@ -443,6 +443,7 @@ Live = En directe
 Solid = Opac
 Tint = Tint
 How strongly the glass is coloured = Intensitat del tint del vidre
+Transparency of the bar = Transparència de la barra
 Shadows = Ombres
 Round corners = Cantonades arrodonides
 Border = Vora

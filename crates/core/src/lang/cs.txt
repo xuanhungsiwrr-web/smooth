@@ -435,6 +435,7 @@ Live = Živé
 Solid = Jednolité
 Tint = Zabarvení
 How strongly the glass is coloured = Intenzita průhlednosti
+Transparency of the bar = Průhlednost lišty
 Shadows = Stíny
 Round corners = Zaoblení rohů
 Border = Okraj

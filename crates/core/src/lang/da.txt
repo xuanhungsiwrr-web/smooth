@@ -439,6 +439,7 @@ Live = Levende
 Solid = Ensfarvet
 Tint = Toning
 How strongly the glass is coloured = Hvor kraftigt glasset farves
+Transparency of the bar = Gennemsigtighed af linjen
 Shadows = Skygger
 Round corners = Runde hjørner
 Border = Kant

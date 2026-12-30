@@ -439,6 +439,7 @@ Live = Levande
 Solid = Heltäckande
 Tint = Ton
 How strongly the glass is coloured = Hur starkt glaset färgas
+Transparency of the bar = Fältets genomskinlighet
 Shadows = Skuggor
 Round corners = Runda hörn
 Border = Kant

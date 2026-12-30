@@ -434,6 +434,7 @@ Live = Na żywo
 Solid = Jednolite
 Tint = Zabarwienie
 How strongly the glass is coloured = Jak mocno szkło jest zabarwione
+Transparency of the bar = Przezroczystość paska
 Shadows = Cienie
 Round corners = Zaokrąglenie rogów
 Border = Obramowanie

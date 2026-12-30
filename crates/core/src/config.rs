@@ -451,6 +451,9 @@ pub struct Look {
     pub glass: Glass,
     /// 0.3 (clear) – 0.95 (nearly solid).
     pub tint: f32,
+    /// How much of the islands of the bar lets the desktop through, in per cent: blur, colour, rim and shadow together.
+    /// At 0 they are as they were, at 100 only what stands on them is left. Panels and menus stay as they are.
+    pub clear: f32,
     /// How dark the shadows are, in per cent. At 0 there are none.
     pub shadows: f32,
     /// How round the corners of islands and panels are, in per cent. At 0 they are square.
@@ -1112,6 +1115,7 @@ impl Default for Look {
             theme: Theme::Auto,
             glass: Glass::Live,
             tint: 0.62,
+            clear: 0.0,
             shadows: 100.0,
             corners: 100.0,
             border: Border::Normal,
@@ -1124,6 +1128,12 @@ impl Default for Look {
             marquee: true,
             album_colour: true,
         }
+    }
+}
+impl Look {
+    /// How much of the glass of an island there is: 1 for all of it, 0 for none.
+    pub fn island_opacity(&self) -> f32 {
+        (100.0 - self.clear) / 100.0
     }
 }
 impl Default for Bar {
@@ -1420,6 +1430,7 @@ impl Config {
             pins.repair();
         }
         self.look.tint = if self.look.tint.is_finite() { self.look.tint.clamp(0.3, 0.95) } else { 0.62 };
+        self.look.clear = if self.look.clear.is_finite() { self.look.clear.clamp(0.0, 100.0).round() } else { 0.0 };
         for part in [&mut self.look.shadows, &mut self.look.corners] {
             *part = if part.is_finite() { part.clamp(0.0, 100.0).round() } else { 100.0 };
         }
@@ -1741,6 +1752,19 @@ mod tests {
         let old = Config::parse("[bar]\norder = ['show-desktop', 'status', 'pill', 'apps']").bar;
         assert_eq!((old.order[0], old.right.len()), (ShowDesktop, 0));
         assert_eq!(Config::parse("[bar]\nright = []\norder = ['status', 'pill', 'apps', 'show-desktop']").bar.order[3], ShowDesktop);
+    }
+    #[test]
+    fn the_islands_of_the_bar_can_be_clear() {
+        let solid = Config::default();
+        assert_eq!((solid.look.clear, solid.look.island_opacity()), (0.0, 1.0), "as before until somebody asks for it");
+        let c = Config::parse("[look]\nclear = 60");
+        assert_eq!((c.look.clear, c.look.island_opacity()), (60.0, 0.4));
+        assert_eq!(Config::parse("[look]\nclear = 100").look.island_opacity(), 0.0);
+        for (given, kept) in [("-5", 0.0), ("250", 100.0), ("nan", 0.0)] {
+            assert_eq!(Config::parse(&format!("[look]\nclear = {given}")).look.clear, kept, "{given}");
+        }
+        assert_eq!(c.reset(&["look.clear"]).look.clear, 0.0);
+        assert!(c.text().unwrap().contains("clear = 60"));
     }
     #[test]
     fn a_ready_made_layout_moves_what_is_there() {

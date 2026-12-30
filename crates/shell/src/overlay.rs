@@ -517,7 +517,7 @@ impl Overlay {
     }
     /// One strip of glass with everything on it, or a piece for each island.
     fn unite(&mut self, st: &State, motion: Motion, held: Option<Island>) -> Result<()> {
-        let (whole, time) = (self.whole(st), motion.popover());
+        let (whole, time, body) = (self.whole(st), motion.popover(), st.island_opacity());
         if whole && self.band.is_none() {
             let b = Glass::new(&self.gfx, (self.m.w as f32, self.m.h as f32))?;
             b.style(&self.style, &st.pal)?;
@@ -526,6 +526,7 @@ impl Overlay {
             self.band = Some(b);
         }
         if let Some(b) = &self.band {
+            b.body(body, time)?;
             // Past the edges of the screen, so that its rim only shows towards the windows.
             b.move_to(Shape { rect: self.band_place(st, 4.0), radius: 0.0 }, None)?;
             match (whole, b.visible()) {
@@ -539,7 +540,8 @@ impl Overlay {
             for (i, s) in &self.bar {
                 // A panel, a message that reaches out of the strip and what hangs on the pointer have glass of their own.
                 let flat = matches!(s.what, What::Island(_)) && self.edge.turn((s.rect.w, s.rect.h)).1 <= views::bar::PILL_H && held != Some(*i);
-                s.glass.bare(whole && flat, time)?;
+                let at_rest = if whole { 0.0 } else { body };
+                s.glass.body(if flat { at_rest } else { 1.0 }, time)?;
             }
         }
         Ok(())

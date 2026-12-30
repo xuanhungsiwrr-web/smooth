@@ -441,6 +441,7 @@ Live = Gyvas
 Solid = Vientisas
 Tint = Atspalvis
 How strongly the glass is coloured = Kaip stipriai nuspalvintas stiklas
+Transparency of the bar = Juostos permatomumas
 Shadows = Šešėliai
 Round corners = Užapvalinti kampai
 Border = Kraštelis

@@ -441,6 +441,7 @@ Live = Dzīvais
 Solid = Vienkrāsains
 Tint = Tonis
 How strongly the glass is coloured = Cik spēcīgi stikls ir iekrāsots
+Transparency of the bar = Joslas caurspīdīgums
 Shadows = Ēnas
 Round corners = Noapaļoti stūri
 Border = Apmale

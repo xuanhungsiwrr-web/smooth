@@ -438,6 +438,7 @@ Live = 实时
 Solid = 纯色
 Tint = 着色强度
 How strongly the glass is coloured = 调整玻璃的颜色浓度
+Transparency of the bar = 任务栏透明度
 Shadows = 阴影
 Round corners = 圆角
 Border = 边框

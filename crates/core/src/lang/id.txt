@@ -438,6 +438,7 @@ Live = Langsung
 Solid = Solid
 Tint = Rona
 How strongly the glass is coloured = Seberapa kuat kaca diwarnai
+Transparency of the bar = Transparansi bilah
 Shadows = Bayangan
 Round corners = Sudut membulat
 Border = Tepi

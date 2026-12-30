@@ -437,6 +437,7 @@ Live = 실시간
 Solid = 단색
 Tint = 색조
 How strongly the glass is coloured = 유리의 색상 강도
+Transparency of the bar = 막대 투명도
 Shadows = 그림자
 Round corners = 모서리 둥글기
 Border = 테두리

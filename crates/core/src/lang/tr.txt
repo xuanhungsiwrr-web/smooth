@@ -439,6 +439,7 @@ Live = Canlı
 Solid = Düz renk
 Tint = Renk yoğunluğu
 How strongly the glass is coloured = Camın ne kadar renkli görüneceğini belirler
+Transparency of the bar = Çubuğun saydamlığı
 Shadows = Gölgeler
 Round corners = Köşe yuvarlaklığı
 Border = Kenarlık

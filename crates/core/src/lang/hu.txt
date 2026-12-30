@@ -436,6 +436,7 @@ Live = Élő
 Solid = Egyszínű
 Tint = Árnyalat
 How strongly the glass is coloured = Milyen erősen színezett az üveg
+Transparency of the bar = A sáv átlátszósága
 Shadows = Árnyékok
 Round corners = Lekerekített sarkok
 Border = Szegély

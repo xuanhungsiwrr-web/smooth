@@ -440,6 +440,7 @@ Live = Вікна позаду
 Solid = Однотонне
 Tint = Відтінок
 How strongly the glass is coloured = Інтенсивність забарвлення скла
+Transparency of the bar = Прозорість панелі
 Shadows = Тіні
 Round corners = Заокруглені кути
 Border = Рамка

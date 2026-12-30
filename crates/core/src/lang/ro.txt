@@ -437,6 +437,7 @@ Live = Live
 Solid = Uni
 Tint = Nuanță
 How strongly the glass is coloured = Cât de tare e colorată sticla
+Transparency of the bar = Transparența barei
 Shadows = Umbre
 Round corners = Colțuri rotunjite
 Border = Chenar

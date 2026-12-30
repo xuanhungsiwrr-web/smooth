@@ -440,6 +440,7 @@ Live = สด
 Solid = ทึบ
 Tint = ความเข้มสี
 How strongly the glass is coloured = กำหนดความเข้มของสีกระจก
+Transparency of the bar = ความโปร่งใสของแถบ
 Shadows = เงา
 Round corners = มุมมน
 Border = เส้นขอบ

@@ -444,6 +444,7 @@ Live = زنده
 Solid = یکدست
 Tint = غلظت رنگ
 How strongly the glass is coloured = میزان رنگ‌گرفتگی شیشه
+Transparency of the bar = شفافیت نوار
 Shadows = سایه‌ها
 Round corners = گوشه‌های گرد
 Border = حاشیه
