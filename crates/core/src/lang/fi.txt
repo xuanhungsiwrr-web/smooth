@@ -440,6 +440,7 @@ Live = Elävä
 Solid = Yksivärinen
 Tint = Sävy
 How strongly the glass is coloured = Kuinka voimakkaasti lasi värjätään
+Transparency of the bar = Palkin läpinäkyvyys
 Shadows = Varjot
 Round corners = Pyöristetyt kulmat
 Border = Reunus

@@ -444,6 +444,7 @@ Live = مباشرة
 Solid = مصمتة
 Tint = الصبغة
 How strongly the glass is coloured = شدة لون الزجاج
+Transparency of the bar = شفافية الشريط
 Shadows = الظلال
 Round corners = زوايا مستديرة
 Border = الإطار

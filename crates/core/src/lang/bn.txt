@@ -438,6 +438,7 @@ Live = লাইভ
 Solid = সলিড
 Tint = টিন্ট
 How strongly the glass is coloured = গ্লাসে রং কতটা গাঢ় হবে
+Transparency of the bar = বারের স্বচ্ছতা
 Shadows = ছায়া
 Round corners = গোল কোনা
 Border = সীমারেখা

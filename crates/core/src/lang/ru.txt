@@ -436,6 +436,7 @@ Live = Окна позади
 Solid = Однотонный
 Tint = Оттенок
 How strongly the glass is coloured = Интенсивность окраски стекла
+Transparency of the bar = Прозрачность панели
 Shadows = Тени
 Round corners = Скругление углов
 Border = Рамка

@@ -438,6 +438,7 @@ Live = 即時
 Solid = 純色
 Tint = 著色
 How strongly the glass is coloured = 玻璃的著色強度
+Transparency of the bar = 工作列透明度
 Shadows = 陰影
 Round corners = 圓角
 Border = 邊框

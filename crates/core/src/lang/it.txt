@@ -434,6 +434,7 @@ Live = Live
 Solid = Solido
 Tint = Tinta
 How strongly the glass is coloured = Intensità del colore del vetro
+Transparency of the bar = Trasparenza della barra
 Shadows = Ombre
 Round corners = Angoli arrotondati
 Border = Bordo

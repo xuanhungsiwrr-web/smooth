@@ -435,6 +435,7 @@ Live = Live
 Solid = Einfarbig
 Tint = Tönung
 How strongly the glass is coloured = Stärke der Glastönung
+Transparency of the bar = Durchsichtigkeit der Leiste
 Shadows = Schatten
 Round corners = Runde Ecken
 Border = Rand

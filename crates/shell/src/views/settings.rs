@@ -351,6 +351,7 @@ fn keys_of(p: Page) -> &'static [&'static str] {
             "look.theme",
             "look.glass",
             "look.tint",
+            "look.clear",
             "look.shadows",
             "look.corners",
             "look.border",
@@ -588,6 +589,9 @@ fn look(l: &mut List) {
         if let Some(q) = l.row(tr("Tint"), tr("How strongly the glass is coloured"), 230.0) {
             let r = rect(q.right() - 220.0, q.cy() - 15.0, 220.0, 30.0);
             l.ui.slider(r, (cfg.look.tint - 0.3) / 0.65, None, tr("Tint"), Slide::Tint);
+        }
+        if st.look.transparency {
+            l.amount(tr("Transparency of the bar"), &percent(cfg.look.clear), cfg.look.clear / 100.0, Slide::Clear);
         }
         l.amount(tr("Shadows"), &percent(cfg.look.shadows), cfg.look.shadows / 100.0, Slide::Shadows);
     }

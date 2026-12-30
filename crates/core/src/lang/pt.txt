@@ -439,6 +439,7 @@ Live = Ao vivo
 Solid = Sólido
 Tint = Tonalidade
 How strongly the glass is coloured = Quanto de cor o vidro recebe
+Transparency of the bar = Transparência da barra
 Shadows = Sombras
 Round corners = Cantos arredondados
 Border = Borda

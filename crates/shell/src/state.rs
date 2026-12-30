@@ -194,6 +194,7 @@ pub enum Slide {
     App(String),
     Seek,
     Tint,
+    Clear,
     Shadows,
     Corners,
     IconSize,
@@ -990,6 +991,15 @@ impl State {
             Saving::Never => false,
         }
     }
+    /// How much glass the islands of the bar have. Under a contrast theme, and where Windows asks for no transparency,
+    /// they keep all of it.
+    pub fn island_opacity(&self) -> f32 {
+        if self.contrast.is_some() || !self.look.transparency {
+            1.0
+        } else {
+            self.cfg.look.island_opacity()
+        }
+    }
     /// The colours for everything.
     pub fn colour(&mut self, dark: bool, accent: Color) {
         if let Some(c) = self.contrast {
@@ -1504,6 +1514,15 @@ pub mod tests {
         let mut st = State::new(Config::default(), os::util::SystemLook { dark: true, transparency: true, animations: true, h24: true, language: "en", accent: None });
         st.apps = apps;
         st
+    }
+    #[test]
+    fn a_clear_bar_gives_way_to_what_windows_asks_for() {
+        let look = os::util::SystemLook { dark: true, transparency: true, animations: true, h24: true, language: "en", accent: None };
+        let mut st = State::new(Config::default(), look);
+        st.cfg.look.clear = 75.0;
+        assert_eq!(st.island_opacity(), 0.25);
+        st.look.transparency = false;
+        assert_eq!(st.island_opacity(), 1.0);
     }
     #[test]
     fn movement_and_saving_follow_windows_unless_told_otherwise() {

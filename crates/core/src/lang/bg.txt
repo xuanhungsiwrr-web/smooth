@@ -442,6 +442,7 @@ Live = На живо
 Solid = Плътен
 Tint = Оттенък
 How strongly the glass is coloured = Колко силно е оцветено стъклото
+Transparency of the bar = Прозрачност на лентата
 Shadows = Сенки
 Round corners = Заоблени ъгли
 Border = Рамка

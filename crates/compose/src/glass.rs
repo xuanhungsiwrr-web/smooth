@@ -113,7 +113,8 @@ pub struct Glass {
     values: RefCell<[Animated; 5]>,
     visible: Cell<bool>,
     pressed: Cell<bool>,
-    bare: Cell<bool>,
+    /// How much there is of what lies under the content.
+    body: Cell<f32>,
     lifted: Cell<(f32, f32)>,
     fade_until: Cell<Option<Instant>>,
     /// Blurs what other glass of the same window shows underneath.
@@ -193,7 +194,7 @@ impl Glass {
             values: RefCell::new([Animated::new(0.0); 5]),
             visible: Cell::new(false),
             pressed: Cell::new(false),
-            bare: Cell::new(false),
+            body: Cell::new(1.0),
             lifted: Cell::new((0.0, 0.0)),
             fade_until: Cell::new(None),
             frost: RefCell::new(None),
@@ -377,13 +378,14 @@ impl Glass {
     pub fn freshen(&self) -> Result<()> {
         fade(&self.veil, Some(1.0), 0.0, Duration::from_millis(1500), Duration::ZERO)
     }
-    /// Only what is in it can be seen, because it lies on glass that is there for several.
-    pub fn bare(&self, on: bool, time: Duration) -> Result<()> {
-        if self.bare.replace(on) == on {
+    /// How much of the glass under the content there is: 1 for all of it, 0 where only the content is to be seen, for example
+    /// on glass that is there for several.
+    pub fn body(&self, opacity: f32, time: Duration) -> Result<()> {
+        if self.body.replace(opacity) == opacity {
             return Ok(());
         }
         let parts: [Visual; 4] = [self.shadow.cast()?, self.backdrop.cast()?, self.tint.cast()?, self.rim.cast()?];
-        parts.iter().try_for_each(|v| fade(v, None, if on { 0.0 } else { 1.0 }, time, Duration::ZERO))
+        parts.iter().try_for_each(|v| fade(v, None, opacity, time, Duration::ZERO))
     }
     /// It ends where windows begin, so it throws no shadow on them.
     pub fn flat(&self) -> Result<()> {

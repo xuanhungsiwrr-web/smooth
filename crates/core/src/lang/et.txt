@@ -439,6 +439,7 @@ Live = Elav
 Solid = Ühtlane
 Tint = Toon
 How strongly the glass is coloured = Kui tugevalt klaasi värvitakse
+Transparency of the bar = Riba läbipaistvus
 Shadows = Varjud
 Round corners = Ümarad nurgad
 Border = Ääris

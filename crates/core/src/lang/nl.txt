@@ -440,6 +440,7 @@ Live = Live
 Solid = Effen
 Tint = Tint
 How strongly the glass is coloured = Hoe sterk het glas gekleurd is
+Transparency of the bar = Doorzichtigheid van de balk
 Shadows = Schaduwen
 Round corners = Ronde hoeken
 Border = Rand

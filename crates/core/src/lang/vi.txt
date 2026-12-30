@@ -440,6 +440,7 @@ Live = Làm mờ trực tiếp
 Solid = Màu đặc
 Tint = Sắc độ
 How strongly the glass is coloured = Độ đậm của màu kính
+Transparency of the bar = Độ trong suốt của thanh
 Shadows = Bóng đổ
 Round corners = Bo góc
 Border = Viền

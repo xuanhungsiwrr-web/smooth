@@ -441,6 +441,7 @@ Live = Živo
 Solid = Enobarvno
 Tint = Odtenek
 How strongly the glass is coloured = Kako močno je steklo obarvano
+Transparency of the bar = Prosojnost vrstice
 Shadows = Sence
 Round corners = Zaobljeni vogali
 Border = Obroba

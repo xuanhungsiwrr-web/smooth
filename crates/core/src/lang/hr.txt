@@ -442,6 +442,7 @@ Live = Živo
 Solid = Jednobojno
 Tint = Nijansa
 How strongly the glass is coloured = Koliko je snažno staklo obojeno
+Transparency of the bar = Prozirnost trake
 Shadows = Sjene
 Round corners = Zaobljeni kutovi
 Border = Obrub

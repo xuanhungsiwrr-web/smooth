@@ -438,6 +438,7 @@ Live = ライブ
 Solid = 単色
 Tint = 色の濃さ
 How strongly the glass is coloured = ガラスに色を付ける強さ
+Transparency of the bar = バーの透明度
 Shadows = 影
 Round corners = 角の丸み
 Border = 枠線

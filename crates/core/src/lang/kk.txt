@@ -440,6 +440,7 @@ Live = Тірі
 Solid = Тұтас
 Tint = Реңк
 How strongly the glass is coloured = Шынының боялу қарқыны
+Transparency of the bar = Тақтаның мөлдірлігі
 Shadows = Көлеңкелер
 Round corners = Дөңгелек бұрыштар
 Border = Жиек

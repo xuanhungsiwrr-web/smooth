@@ -442,6 +442,7 @@ Live = En vivo
 Solid = Sólido
 Tint = Tinte
 How strongly the glass is coloured = Intensidad del color del cristal
+Transparency of the bar = Transparencia de la barra
 Shadows = Sombras
 Round corners = Esquinas redondeadas
 Border = Borde

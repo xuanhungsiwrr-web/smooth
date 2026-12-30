@@ -435,6 +435,7 @@ Live = लाइव
 Solid = ठोस
 Tint = रंगत
 How strongly the glass is coloured = काँच कितना रंगा हो
+Transparency of the bar = बार की पारदर्शिता
 Shadows = परछाइयाँ
 Round corners = गोल कोने
 Border = किनारा

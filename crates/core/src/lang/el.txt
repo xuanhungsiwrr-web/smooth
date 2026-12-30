@@ -439,6 +439,7 @@ Live = Ζωντανό
 Solid = Συμπαγές
 Tint = Απόχρωση
 How strongly the glass is coloured = Πόσο έντονα χρωματίζεται το γυαλί
+Transparency of the bar = Διαφάνεια της γραμμής
 Shadows = Σκιές
 Round corners = Στρογγυλεμένες γωνίες
 Border = Περίγραμμα
