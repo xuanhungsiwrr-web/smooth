@@ -991,10 +991,10 @@ impl State {
             Saving::Never => false,
         }
     }
-    /// How much glass the islands of the bar have. Under a contrast theme, and where Windows asks for no transparency,
-    /// they keep all of it.
+    /// How much glass the islands of the bar have. Under a contrast theme they keep all of it. The transparency effects of
+    /// Windows are only about the blur: without them the islands are a plain colour, which can be seen through all the same.
     pub fn island_opacity(&self) -> f32 {
-        if self.contrast.is_some() || !self.look.transparency {
+        if self.contrast.is_some() {
             1.0
         } else {
             self.cfg.look.island_opacity()
@@ -1516,12 +1516,16 @@ pub mod tests {
         st
     }
     #[test]
-    fn a_clear_bar_gives_way_to_what_windows_asks_for() {
+    fn a_clear_bar_stays_clear_without_the_transparency_of_windows() {
         let look = os::util::SystemLook { dark: true, transparency: true, animations: true, h24: true, language: "en", accent: None };
         let mut st = State::new(Config::default(), look);
         st.cfg.look.clear = 75.0;
         assert_eq!(st.island_opacity(), 0.25);
+        // Only the blur needs it. Somebody who moves the slider still wants to see through.
         st.look.transparency = false;
+        assert_eq!(st.island_opacity(), 0.25);
+        let c = smooth_core::color::rgb(0);
+        st.contrast = Some(Contrast { window: c, text: c, highlight: c, highlight_text: c, link: c });
         assert_eq!(st.island_opacity(), 1.0);
     }
     #[test]
